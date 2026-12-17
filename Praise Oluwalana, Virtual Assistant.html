@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praise Oluwalana, Virtual Assistant</title>
+<meta name="claude:search" content="A one-page portfolio website for a remote virtual assistant offering admin support, data entry and spreadsheets, research and content support, and customer support. Shows services, selected work, a before and after data cleaning sample, credentials and contact details. Clean light and dark layout with a green and ink palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial column, work listed as ruled rows, one data sample as the signature detail. */
+:root{
+  --bg:#f4f5f0; --surface:#ffffff; --ink:#15231d; --muted:#55645c; --line:#d9dcd2;
+  --accent:#1b6b47; --accent-ink:#ffffff; --flag:#b4491f;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1713; --surface:#16211b; --ink:#e8efe9; --muted:#9fb0a5; --line:#28372f;
+    --accent:#4fbf88; --accent-ink:#0b1410; --flag:#e08a5f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1713; --surface:#16211b; --ink:#e8efe9; --muted:#9fb0a5; --line:#28372f;
+  --accent:#4fbf88; --accent-ink:#0b1410; --flag:#e08a5f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h2{font-size:clamp(28px,5vw,38px);margin-bottom:28px}
+
+/* top bar */
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
+nav .mark{font:700 18px var(--display)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero h1{font-size:clamp(38px,8vw,68px);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+.hero .lede{font-size:clamp(19px,3vw,22px);max-width:56ch;margin:24px 0 32px;color:var(--muted)}
+.hero .lede strong{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.facts{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:36px;padding:0;list-style:none;color:var(--muted);font-size:16px}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:10px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.svc h3{font-size:22px;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:17px;margin-bottom:14px}
+.svc ul{margin:0;padding-left:20px;font-size:17px}
+.svc li+li{margin-top:4px}
+
+/* work rows */
+.work{list-style:none;margin:0;padding:0}
+.work li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.work li:last-child{border-bottom:1px solid var(--line)}
+.work h3{font-size:21px}
+.work .tag{display:block;font:600 14px var(--body);color:var(--muted);margin-top:6px}
+.work p{color:var(--muted)}
+.work p b{color:var(--ink);font-weight:600}
+
+/* sample */
+.sample-note{color:var(--muted);max-width:60ch;margin-bottom:20px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel h3{font:600 14px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel.before h3{color:var(--flag)}
+.panel.after h3{color:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tr:last-child td{border-bottom:0}
+.tiny{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 16px var(--display);margin-bottom:14px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:17px}
+
+/* credentials */
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.creds h3{font-size:20px;margin-bottom:6px}
+.creds p{color:var(--muted)}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px}
+.contact h2{margin-bottom:12px}
+.contact p{max-width:52ch;color:var(--muted);margin-bottom:22px}
+.channels{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;padding:0;margin:0 0 4px}
+.channels span{display:block;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.channels strong{font-weight:600}
+footer{padding:28px 0 48px;color:var(--muted);font-size:15px}
+
+@media (max-width:720px){
+  .services,.compare,.creds,.steps{grid-template-columns:minmax(0,1fr)}
+  .work li{grid-template-columns:minmax(0,1fr)}
+  section{padding:44px 0}
+  .contact{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <span class="mark">Praise Oluwalana</span>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#sample">Sample</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Virtual assistant who keeps your work organized.</h1>
+  <p class="lede">I'm Praise, a remote virtual assistant based in Nigeria. I handle <strong>admin support, data entry, spreadsheets, research and customer messages</strong> so you can spend your time on the work only you can do.</p>
+  <div class="btns">
+    <a class="btn primary" href="#contact">Work with me</a>
+    <a class="btn ghost" href="#work">See my work</a>
+  </div>
+  <ul class="facts">
+    <li>Works remotely</li>
+    <li>Strong in Excel</li>
+    <li>Runs two businesses of my own</li>
+  </ul>
+</header>
+
+<section id="services">
+  <p class="eyebrow">What I do</p>
+  <h2>Four areas I can take off your plate</h2>
+  <div class="services">
+    <article class="svc">
+      <h3>Admin support</h3>
+      <p>The routine tasks that pile up and slow you down.</p>
+      <ul>
+        <li>Email and inbox organizing</li>
+        <li>Scheduling and reminders</li>
+        <li>Document preparation and formatting</li>
+        <li>File and record keeping</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <h3>Data entry and spreadsheets</h3>
+      <p>Clean, accurate records you can actually use.</p>
+      <ul>
+        <li>Data entry and cleanup in Excel</li>
+        <li>Formulas, sorting and formatting</li>
+        <li>Simple summaries and trackers</li>
+        <li>Copying records between systems</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <h3>Research and content support</h3>
+      <p>Information gathered, checked and handed over in a usable shape.</p>
+      <ul>
+        <li>Online research and short summaries</li>
+        <li>Ranked lists and comparisons</li>
+        <li>Content planning and scheduling</li>
+        <li>Short-form video research</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <h3>Customer support</h3>
+      <p>Polite, prompt replies that keep your customers happy.</p>
+      <ul>
+        <li>Replying to emails and messages</li>
+        <li>Following up on orders and enquiries</li>
+        <li>Logging issues and feedback</li>
+        <li>Keeping a clear tone for your brand</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="work">
+  <p class="eyebrow">Experience</p>
+  <h2>Where I've done this work</h2>
+  <ul class="work">
+    <li>
+      <div>
+        <h3>Freelance Excel work</h3>
+        <span class="tag">Fiverr</span>
+      </div>
+      <p>I take on <b>Excel jobs from clients</b>: cleaning messy data, setting up formulas, formatting sheets and building simple summaries. Each job is delivered tidy and ready to use.</p>
+    </li>
+    <li>
+      <div>
+        <h3>School administration</h3>
+        <span class="tag">Positive Image Kiddies College, Osun State</span>
+      </div>
+      <p>I handle <b>management of school records, fee collection and data updates</b>. That means accurate records, careful tracking of payments and keeping information current.</p>
+    </li>
+    <li>
+      <div>
+        <h3>GreenRise Farms</h3>
+        <span class="tag">Founder</span>
+      </div>
+      <p>I started and run a farming business, and co-founded a poultry farm. <b>Planning, record keeping, coordination with partners and budgeting</b> are part of the weekly routine.</p>
+    </li>
+    <li>
+      <div>
+        <h3>Silent Hours</h3>
+        <span class="tag">Content channel</span>
+      </div>
+      <p>I run a short-form video channel on my own. That covers <b>topic research, scripting, a regular posting schedule</b> and tracking what performs.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="sample">
+  <p class="eyebrow">Sample</p>
+  <h2>What clean data entry looks like</h2>
+  <p class="sample-note">A small example of the kind of cleanup I do: mixed spellings, dates and phone formats turned into one consistent format.</p>
+  <div class="compare">
+    <div class="panel before">
+      <h3>Before</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Date</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td>ade bayo</td><td>3/12/26</td><td>8031234567</td></tr>
+            <tr><td>MARY OKON</td><td>Dec 4, 2026</td><td>0803 123 4568</td></tr>
+            <tr><td>chidi  Eze</td><td>2026.12.05</td><td>+234 803 123 4569</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel after">
+      <h3>After</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Date</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td>Ade Bayo</td><td>2026-12-03</td><td>+234 803 123 4567</td></tr>
+            <tr><td>Mary Okon</td><td>2026-12-04</td><td>+234 803 123 4568</td></tr>
+            <tr><td>Chidi Eze</td><td>2026-12-05</td><td>+234 803 123 4569</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="tiny">Illustrative example with made-up names and numbers, not client data.</p>
+</section>
+
+<section id="process">
+  <p class="eyebrow">How I work</p>
+  <h2>Simple and predictable</h2>
+  <ol class="steps">
+    <li>
+      <h3>You brief me</h3>
+      <p>Tell me the task, the deadline and what "done" looks like. I ask questions up front so nothing is guessed.</p>
+    </li>
+    <li>
+      <h3>I do the work</h3>
+      <p>I check my own work before sending it, and I tell you early if something is unclear or running late.</p>
+    </li>
+    <li>
+      <h3>You get a clear handover</h3>
+      <p>Files are named properly and delivered with a short note on what was done, so you can use them at once.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="about">
+  <p class="eyebrow">Background</p>
+  <h2>Credentials and trust</h2>
+  <div class="creds">
+    <div>
+      <h3>Growing data skills</h3>
+      <p>I'm following a structured path in Excel, SQL and Python, so I can handle more data-heavy tasks over time.</p>
+    </div>
+    <div>
+      <h3>Certificate of Appreciation, 2025</h3>
+      <p>Awarded by my church for serving on the committee for the Mighty Manifestation program, where I tracked and collected funds.</p>
+    </div>
+    <div>
+      <h3>First-place race medal</h3>
+      <p>Won a race, a small reminder that I show up and finish what I start.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk about your tasks</h2>
+    <p>I'm available for remote virtual assistant work. Send me a short message about what you need and I'll reply with how I can help.</p>
+    <ul class="channels">
+      <li><span>Email</span><strong><a href="mailto:oluwalanapraiseemmanuel@gmail.com">oluwalanapraiseemmanuel@gmail.com</a></strong></li>
+      <li><span>WhatsApp</span><strong>08052717726</strong></li>
+      <li><span>LinkedIn</span><strong><a href="https://shorturl.at/hArWf">Connect with me on LinkedIn</a></strong></li>
+    </ul>
+  </div>
+</section>
+
+<footer>&copy; 2026 Praise Oluwalana. Based in Nigeria, working remotely.</footer>
+</div>
+</body>
+</html>
